@@ -120,7 +120,6 @@ Understanding our target audience helps in making design and content decisions.
 | ---------------------- | ------------------------------------ |
 | **Google Tag Manager** | Conversion tracking, event logging   |
 | **Yandex.RTB**         | Russian market advertising context   |
-| **Umami Analytics**    | Privacy-focused analytics            |
 | **Simple Analytics**   | Secondary analytics with DNT support |
 
 ---
@@ -856,7 +855,6 @@ export default {
 | ---------------------- | ---------------------------------- | ------------------------- |
 | **Google Tag Manager** | Event tracking, conversion goals   | Script tag (GTM-NZ6G8T8C) |
 | **Yandex.RTB**         | Russian market context advertising | Script tag                |
-| **Umami Analytics**    | Privacy-focused analytics          | Script tag (website-id)   |
 | **Simple Analytics**   | Secondary analytics, DNT support   | Script tag                |
 
 ### Event Tracking Examples
@@ -878,7 +876,6 @@ export default {
 ### Privacy Considerations
 
 - Simple Analytics respects DNT (Do Not Track) header
-- Umami is privacy-friendly, no cookie persistence
 - Google Tag Manager: ensure consent banner if required by law
 - Yandex: Russian market tracking (GDPR/local compliance needed)
 
@@ -991,7 +988,7 @@ Before deploying, verify:
 - [ ] All images load (check Network tab in DevTools)
 - [ ] Mobile responsive (test on 320px, 768px, 1024px widths)
 - [ ] Alpine interactions work (mobile menu toggle, etc.)
-- [ ] Analytics events fire (check GTM/Umami dashboards)
+- [ ] Analytics events fire only with the corresponding consent (check Google dashboards)
 - [ ] No console errors (`F12` → Console tab)
 - [ ] Build succeeds: `npm run build` outputs to `dist/`
 - [ ] No unused CSS in final bundle (run Lighthouse audit)
