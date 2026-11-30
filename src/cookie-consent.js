@@ -91,6 +91,36 @@ async function syncTags() {
   }
 }
 
+const GPC_NOTICE_KEY = 'gpc_notice_seen';
+
+// Visitors whose browser sends Global Privacy Control are already refused;
+// tell them once, without any way to turn Google on.
+function showGpcNotice() {
+  if (navigator.globalPrivacyControl !== true) return;
+  try { if (localStorage.getItem(GPC_NOTICE_KEY)) return; } catch { /* Storage may be unavailable. */ }
+  const notice = document.createElement('section');
+  notice.className = 'consent-panel consent-notice';
+  notice.setAttribute('role', 'region');
+  notice.setAttribute('aria-label', 'Конфиденциальность');
+  notice.setAttribute('tabindex', '-1');
+  notice.innerHTML = `
+    <span class="consent-notice-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3l7 3v5.2c0 4.3-2.9 8.1-7 9.3-4.1-1.2-7-5-7-9.3V6l7-3z"/>
+        <path d="M9.1 12l2 2 3.8-4"/>
+      </svg>
+    </span>
+    <p class="consent-notice-text">Ваш браузер попросил не отслеживать вас, аналитика и реклама отключены.</p>
+    <button type="button" class="consent-notice-button" data-gpc-ok>Понятно</button>`;
+  document.body.appendChild(notice);
+  notice.querySelector('[data-gpc-ok]').addEventListener('click', () => {
+    try { localStorage.setItem(GPC_NOTICE_KEY, '1'); } catch { /* Storage may be unavailable. */ }
+    notice.remove();
+  });
+  notice.focus({ preventScroll: true });
+}
+
 function init() {
   const panel = document.createElement('section');
   panel.className = 'consent-panel';
@@ -160,7 +190,7 @@ function init() {
     }
   });
   onConsentChange(() => { close(); void syncTags(); });
-  void needsAnswer(purposes).then(needed => { if (needed) show(); });
+  void needsAnswer(purposes).then(needed => { if (needed) show(); else showGpcNotice(); });
   void syncTags();
 }
 
