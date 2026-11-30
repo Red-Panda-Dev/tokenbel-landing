@@ -105,7 +105,7 @@ function init() {
     <div data-preferences hidden>
       <p data-gpc hidden>В браузере включён сигнал защиты конфиденциальности. Аналитика и реклама отключены.</p>
       <div class="consent-row"><div><strong>Необходимые</strong><small>Работа сайта и сохранение вашего выбора</small></div><span>Всегда включены</span></div>
-      <label class="consent-row"><span><strong>Аналитика</strong><small>Предоставляют Lovable и Google</small></span><input type="checkbox" role="switch" name="analytics" aria-label="Аналитика"></label>
+      <label class="consent-row"><span><strong>Аналитика</strong><small>Предоставляет Google</small></span><input type="checkbox" role="switch" name="analytics" aria-label="Аналитика"></label>
       <label class="consent-row"><span><strong>Реклама</strong><small>Предоставляет Google</small></span><input type="checkbox" role="switch" name="advertising" aria-label="Реклама"></label>
     </div>
     <div class="consent-actions">
