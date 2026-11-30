@@ -1,20 +1,58 @@
 <!doctype html>
 <html lang="ru" class="h-100">
   <head>
-    <!-- Google Tag Manager -->
+    <!-- Consent defaults must precede every tracking tag. -->
     <script>
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != "dataLayer" ? "&l=" + l : "";
-        j.async = true;
-        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, "script", "dataLayer", "GTM-NZ6G8T8C");
+window.consentAskEverywhere = true;
+window.dataLayer = window.dataLayer || [];
+function gtag() {
+  dataLayer.push(arguments);
+}
+var outsideConsentRegions = window.consentAskEverywhere === true ? "denied" : "granted";
+gtag("consent", "default", {
+  analytics_storage: outsideConsentRegions,
+  ad_storage: outsideConsentRegions,
+  ad_user_data: outsideConsentRegions,
+  ad_personalization: outsideConsentRegions,
+});
+gtag("consent", "default", {
+  analytics_storage: "denied",
+  ad_storage: "denied",
+  ad_user_data: "denied",
+  ad_personalization: "denied",
+  wait_for_update: 500,
+  region:
+    "AT,BE,BG,HR,CY,CZ,DK,EE,FI,FR,DE,GR,HU,IE,IT,LV,LT,LU,MT,NL,PL,PT,RO,SK,SI,ES,SE,IS,LI,NO,GB,CH,RE,GP,MQ,GF,YT,MF,AX,CA-QC".split(
+      ",",
+    ),
+});
+(function () {
+  var signals = {
+    analytics: ["analytics_storage"],
+    advertising: ["ad_storage", "ad_user_data", "ad_personalization"],
+  };
+  for (var purpose in signals) {
+    var choice = null;
+    try {
+      var saved = JSON.parse(localStorage.getItem("cookie_consent_" + purpose) || "null");
+      if (
+        saved &&
+        (saved.choice === "denied" || (saved.choice === "granted" && Date.now() - saved.at < 365 * 86400000))
+      ) {
+        choice = saved.choice;
+      }
+    } catch (e) {}
+    if (navigator.globalPrivacyControl === true) choice = "denied";
+    if (!choice) continue;
+    var update = {};
+    signals[purpose].forEach(function (signal) {
+      update[signal] = choice;
+    });
+    gtag("consent", "update", update);
+  }
+})();
     </script>
-    <!-- End Google Tag Manager -->
+    <script type="module" src="/src/cookie-consent.js"></script>
     <title>TokenBel – Информация о токенах и компаниях Беларуси</title>
     <meta charset="UTF-8" />
 
@@ -204,26 +242,11 @@
         ]
       }
     </script>
-    <script
-      defer
-      src="https://cloud.umami.is/script.js"
-      data-website-id="5d919e0b-1545-4ad8-89f0-f00fdf8810d9"
-    ></script>
   </head>
   <body
     class="bg-gray-50 text-black min-h-screen flex flex-col font-sans antialiased"
     x-data="{ mobileMenu: false }"
   >
-    <!-- Google Tag Manager (noscript) -->
-    <noscript>
-      <iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-NZ6G8T8C"
-        height="0"
-        width="0"
-        style="display: none; visibility: hidden"
-      ></iframe>
-    </noscript>
-    <!-- End Google Tag Manager (noscript) -->
     <!-- Header -->
     <header class="bg-white fixed left-0 right-0 z-50 shadow-md">
       <div
@@ -1931,32 +1954,6 @@
               </svg>
             </a>
             <a
-              href="https://cloud.umami.is/analytics/eu/share/LB5UEbQKLPsWR3hC"
-              class="p-2 text-red-700 hover:text-red-900 hover:bg-red-200 rounded-lg transition-all duration-200"
-              aria-label="Аналитика"
-              title="Simple Analytics"
-              target="_blank"
-              rel="noopener nofollow"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="w-5 h-5"
-                viewBox="0 0 24 24"
-              >
-                <g
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-linecap="square"
-                  stroke-width="2"
-                >
-                  <path d="M21 21H3V3" />
-                  <path
-                    d="m6 14l5-5l4 4c.42-.421 1.549-1.547 2.715-2.71m1.592-1.588l1.697-1.692zm0 0l-.004.004m0 0l-1.588 1.584m1.588-1.584l-1.588 1.584M17 7h4v4"
-                  />
-                </g>
-              </svg>
-            </a>
-            <a
               href="https://www.threads.com/@tokenbel_info"
               class="p-2 text-gray-700 hover:text-gray-900 hover:bg-gray-200 rounded-lg transition-all duration-200"
               aria-label="Threads"
@@ -1992,6 +1989,7 @@
           </div>
         </div>
       </div>
+      <button type="button" data-cookie-settings class="consent-footer-link">Настройки cookie</button>
     </footer>
   </body>
 </html>
