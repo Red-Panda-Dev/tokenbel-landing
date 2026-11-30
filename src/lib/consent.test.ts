@@ -12,6 +12,17 @@ test('no Google purpose is permitted before consent', async () => {
   expect(await canTrack('analytics')).toBe(false);
   expect(await canTrack('advertising')).toBe(false);
 });
+test('every visitor without an answer is asked regardless of country', async () => {
+  expect(await needsAnswer(['analytics', 'advertising'])).toBe(true);
+});
+test('saved answers prevent prompting again', async () => {
+  saveChoices({ analytics: 'granted', advertising: 'denied' });
+  expect(await needsAnswer(['analytics', 'advertising'])).toBe(false);
+});
+test('an unanswered purpose still requires a prompt', async () => {
+  saveChoices({ analytics: 'granted' });
+  expect(await needsAnswer(['analytics', 'advertising'])).toBe(true);
+});
 test('analytics acceptance never grants advertising', async () => {
   saveChoices({ analytics: 'granted' });
   expect(await canTrack('analytics')).toBe(true);
