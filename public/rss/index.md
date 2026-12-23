@@ -39,6 +39,8 @@ Manifest: https://tokenbel.info/.well-known/mcp/server-card.json
 
 Используйте данные TokenBel в собственных приложениях и сервисах. Доступные методы, параметры запросов и форматы ответов описаны в спецификации OpenAPI.
 
+При коммерческом использовании или высокой нагрузке необходимо [связаться с администрацией](https://tokenbel.info/contacts/).
+
 Базовый адрес API: https://hype.tokenbel.info
 
 Спецификация OpenAPI (Swagger, YAML): https://static.tokenbel.info/files/open-swagger.yml
