@@ -1,6 +1,6 @@
 ---
 title: RSS-ленты токенов и вторичного рынка – TokenBel
-description: RSS-ленты новых эмиссий токенов, предложений вторичного рынка и событий рынка Беларуси, а также MCP-сервер для AI-ассистентов.
+description: RSS-ленты новых эмиссий токенов, предложений вторичного рынка и событий рынка Беларуси, MCP-сервер для AI-ассистентов и публичный API.
 url: https://tokenbel.info/rss/
 language: ru-BY
 ---
@@ -34,6 +34,16 @@ https://dashboard.tokenbel.info/rss/events
 https://mcp.tokenbel.dev/mcp
 
 Manifest: https://tokenbel.info/.well-known/mcp/server-card.json
+
+## Публичный API — интеграция с данными TokenBel
+
+Используйте данные TokenBel в собственных приложениях и сервисах. Доступные методы, параметры запросов и форматы ответов описаны в спецификации OpenAPI.
+
+При коммерческом использовании или высокой нагрузке необходимо [связаться с администрацией](https://tokenbel.info/contacts/).
+
+Базовый адрес API: https://hype.tokenbel.info
+
+Спецификация OpenAPI (Swagger, YAML): https://static.tokenbel.info/files/open-swagger.yml
 
 ## Как подписаться на RSS
 
