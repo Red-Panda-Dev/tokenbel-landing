@@ -36,15 +36,17 @@ XMLHttpRequest.prototype.send = function(body) {
   return originalSend.call(this, body);
 };
 
-function addScript(src) {
+function addScript(src, onload) {
   const script = document.createElement('script');
   script.async = true;
   script.src = src;
+  if (onload) script.addEventListener('load', onload);
   document.head.appendChild(script);
 }
 
 function stopLoadedTags() {
   trackingStopped = true;
+  delete document.documentElement.dataset.gaLoaded;
   window['ga-disable-' + GA_ID] = true;
   // Queue Consent Mode updates locally before reloading, rather than letting
   // the loaded Google runtime send a cookieless withdrawal ping.
@@ -81,7 +83,7 @@ async function syncTags() {
     analyticsLoaded = true;
     window.gtag('js', new Date());
     window.gtag('config', GA_ID, { allow_google_signals: advertising, allow_ad_personalization_signals: advertising });
-    addScript(`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`);
+    addScript(`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`, () => { document.documentElement.dataset.gaLoaded = '1'; });
   }
   // The container may include analytics and advertising; both permissions are required.
   if (analytics && advertising && !managerLoaded) {
