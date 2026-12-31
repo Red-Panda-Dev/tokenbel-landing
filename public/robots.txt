@@ -52,5 +52,5 @@ Disallow: /404/
 # OpenAPI: https://tokenbel.info/openapi.json
 # MCP: https://tokenbel.info/.well-known/mcp
 
-Sitemap: https://tokenbel.lovable.app/sitemap.xml
+Sitemap: https://tokenbel.info/sitemap.xml
 
