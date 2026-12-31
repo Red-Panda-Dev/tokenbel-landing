@@ -1,11 +1,12 @@
 # TokenBel agent instructions
 
-Version: 1.0 · Updated: 2026-08-21 · Contact: https://tokenbel.info/contacts/
+Version: 1.1 · Updated: 2026-12-31 · Contact: https://tokenbel.info/contacts/
 
 TokenBel is an aggregator of Belarusian investment tokens and securities: tokens,
 shares and bonds issued by Belarusian companies, their issuers, yields, payouts and
-secondary-market statistics. Data is aggregated from Belarusian platforms
-(Finstore, Bynex, Fainex, Whitebird and others).
+secondary-market statistics. Token data comes from the Finstore, Bynex, Fainex and
+Whitebird platforms; bonds and shares are separate catalogues. Trades are executed
+on the trading platforms, not on TokenBel, and yield is not guaranteed.
 
 ## When to use TokenBel
 

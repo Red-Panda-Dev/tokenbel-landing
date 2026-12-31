@@ -1,56 +1,71 @@
 <!-- Footer -->
-<footer class="bg-white shadow-md-[0_-6px_12px_rgba(0,0,0,0.1)] mt-auto">
-  <div
-    class="container mx-auto px-4 py-4 flex flex-col sm:flex-row gap-2 justify-between items-center text-sm"
-  >
-    <!-- Logo & Copyright -->
-    <div class="flex flex-col items-center sm:items-start gap-2">
-      <a
-        href="https://tokenbel.info"
-        class="inline-flex items-center min-h-11 hover:opacity-80 transition-opacity"
-      >
-        <img
-          src="https://static.tokenbel.info/files/logo_hor.png"
-          alt="Логотип TokenBel — информационная платформа для инвестиций в токены белорусских компаний"
-          class="h-7 w-auto" width="124" height="28"
-        />
-      </a>
-      <span class="text-sm text-gray-500">© 2025–2026, TokenBel</span>
-    </div>
-
-    <div class="flex flex-col items-center">
-      <div class="flex flex-col md:gap-1 md:flex-row items-center flex-wrap">
-        <a
-          href="https://wiki.tokenbel.info/news/"
-          class="px-4 py-3 min-h-11 inline-flex items-center justify-center hover:bg-gray-100 rounded-lg transition-all duration-200 font-medium"
-          aria-label="Описание функционала"
-          >Новости</a
-        >
-        <a
-          href="/faq/"
-          class="px-4 py-3 min-h-11 inline-flex items-center justify-center hover:bg-gray-100 rounded-lg transition-all duration-200 font-medium"
-          aria-label="Основные вопросы и ответы"
-          >FAQ</a
-        >
-        <a
-          href="/contacts/"
-          class="px-4 py-3 min-h-11 inline-flex items-center justify-center hover:bg-gray-100 rounded-lg transition-all duration-200 font-medium"
-          aria-label="Наши контакты"
-        >
-          Контакты
-        </a>
-        <a
-          href="https://wiki.tokenbel.info/policies/privacy-policy/"
-          class="px-4 py-3 min-h-11 inline-flex items-center justify-center hover:bg-gray-100 rounded-lg transition-all duration-200 font-medium"
-          aria-label="Пользовательское соглашение"
-          >Policy</a
-        >
+<footer class="bg-white border-t border-gray-200 mt-auto">
+  <div class="container mx-auto px-4 py-8 sm:py-10">
+    <nav class="grid grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-6" aria-label="Ссылки в подвале">
+      <div>
+        <p class="text-sm font-bold text-gray-900 mb-1">Продукт и кабинет</p>
+        <ul class="text-sm">
+          <li><a href="https://dashboard.tokenbel.info/" class="inline-flex items-center min-h-11 py-1.5 text-gray-700 hover:text-blue-700 hover:underline" data-section="footer" data-target="companies">Компании</a></li>
+          <li><a href="https://dashboard.tokenbel.info/tokens/" class="inline-flex items-center min-h-11 py-1.5 text-gray-700 hover:text-blue-700 hover:underline" data-section="footer" data-target="tokens">Токены</a></li>
+          <li><a href="https://dashboard.tokenbel.info/bonds/" class="inline-flex items-center min-h-11 py-1.5 text-gray-700 hover:text-blue-700 hover:underline" data-section="footer" data-target="bonds">Облигации</a></li>
+          <li><a href="https://dashboard.tokenbel.info/shares/" class="inline-flex items-center min-h-11 py-1.5 text-gray-700 hover:text-blue-700 hover:underline" data-section="footer" data-target="shares">Акции</a></li>
+          <li><a href="https://dashboard.tokenbel.info/profile/portfolio/" class="inline-flex items-center min-h-11 py-1.5 text-gray-700 hover:text-blue-700 hover:underline" data-section="footer" data-target="portfolio" data-feature="portfolio">Портфель</a></li>
+          <li><a href="https://dashboard.tokenbel.info/statistics/market/" class="inline-flex items-center min-h-11 py-1.5 text-gray-700 hover:text-blue-700 hover:underline" data-section="footer" data-target="market_stats" data-feature="statistics">Статистика рынка</a></li>
+        </ul>
       </div>
+      <div>
+        <p class="text-sm font-bold text-gray-900 mb-1">Wiki и исследования</p>
+        <ul class="text-sm">
+          <li><a href="https://wiki.tokenbel.info/about/" class="inline-flex items-center min-h-11 py-1.5 text-gray-700 hover:text-blue-700 hover:underline" data-section="footer" data-target="about" data-feature="about">О сервисе: источники и ограничения</a></li>
+          <li><a href="https://wiki.tokenbel.info/guides/kak-eto-rabotaet/" class="inline-flex items-center min-h-11 py-1.5 text-gray-700 hover:text-blue-700 hover:underline" data-section="footer" data-target="guide_how" data-feature="guide">Как это работает</a></li>
+          <li><a href="https://wiki.tokenbel.info/statistics/statistika-rynka-tokenov-belarusi/" class="inline-flex items-center min-h-11 py-1.5 text-gray-700 hover:text-blue-700 hover:underline" data-section="footer" data-target="reports_archive" data-feature="reports">Обзоры рынка токенов</a></li>
+          <li><a href="https://wiki.tokenbel.info/news/" class="inline-flex items-center min-h-11 py-1.5 text-gray-700 hover:text-blue-700 hover:underline">Новости</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-sm font-bold text-gray-900 mb-1">Справка</p>
+        <ul class="text-sm">
+          <li><a href="/faq/" class="inline-flex items-center min-h-11 py-1.5 text-gray-700 hover:text-blue-700 hover:underline">FAQ</a></li>
+          <li><a href="/rss/" class="inline-flex items-center min-h-11 py-1.5 text-gray-700 hover:text-blue-700 hover:underline">RSS, API и MCP</a></li>
+          <li><a href="https://status.tokenbel.info/" class="inline-flex items-center min-h-11 py-1.5 text-gray-700 hover:text-blue-700 hover:underline">Статус сервисов</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-sm font-bold text-gray-900 mb-1">Контакты</p>
+        <ul class="text-sm">
+          <li><a href="/contacts/" class="inline-flex items-center min-h-11 py-1.5 text-gray-700 hover:text-blue-700 hover:underline">Контакты</a></li>
+          <li><a href="https://t.me/tokenbel" class="inline-flex items-center min-h-11 py-1.5 text-gray-700 hover:text-blue-700 hover:underline" target="_blank" rel="noopener nofollow">Telegram-канал</a></li>
+          <li><a href="https://t.me/tokenbel_bot" class="inline-flex items-center min-h-11 py-1.5 text-gray-700 hover:text-blue-700 hover:underline" target="_blank" rel="noopener nofollow" data-section="footer" data-target="telegram_bot" data-feature="bot">Telegram-бот</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-sm font-bold text-gray-900 mb-1">Политика и ограничения</p>
+        <ul class="text-sm">
+          <li><a href="https://wiki.tokenbel.info/policies/privacy-policy/" class="inline-flex items-center min-h-11 py-1.5 text-gray-700 hover:text-blue-700 hover:underline">Политика конфиденциальности</a></li>
+          <li><button type="button" data-cookie-settings class="consent-footer-link -ml-3.5">Настройки cookie</button></li>
+        </ul>
+      </div>
+    </nav>
 
-      <button type="button" data-cookie-settings class="consent-footer-link">Настройки cookie</button>
-
-      <!-- Social Links -->
-      <div class="flex items-center gap-1 flex-wrap justify-center">
+    <div class="mt-8 border-t border-gray-100 pt-6 flex flex-col lg:flex-row gap-5 lg:items-start lg:justify-between">
+      <div class="max-w-2xl text-sm text-gray-600 space-y-2">
+        <p>
+          TokenBel помогает анализировать инструменты и вести учёт. Сделки совершаются на торговых площадках. Доходность не гарантирована.
+        </p>
+        <p>
+          Информация на сайте носит исключительно информационный характер и не является инвестиционной рекомендацией.
+        </p>
+      </div>
+      <div class="flex flex-col items-start lg:items-end gap-2">
+        <a href="/" class="inline-flex items-center min-h-11 hover:opacity-80 transition-opacity">
+          <img
+            src="https://static.tokenbel.info/files/logo_hor.png"
+            alt="TokenBel — аналитика токенов, облигаций и акций Беларуси"
+            class="h-7 w-auto" width="124" height="28"
+            loading="lazy" decoding="async"
+          />
+        </a>
+        <div class="flex items-center gap-1 flex-wrap">
         <a
           href="https://status.tokenbel.info/"
           class="p-3 min-h-11 min-w-11 inline-flex items-center justify-center text-green-700 hover:text-green-900 hover:bg-green-200 rounded-lg transition-all duration-200"
@@ -130,7 +145,9 @@
             />
           </svg>
         </a>
+        <span class="text-sm text-gray-600">© 2025–2026, TokenBel</span>
       </div>
     </div>
   </div>
 </footer>
+<script type="module" src="/src/landing-analytics.js"></script>

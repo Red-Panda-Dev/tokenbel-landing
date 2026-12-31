@@ -29,8 +29,7 @@ var get_site_info_default = defineTool({
               wiki: "https://wiki.tokenbel.info",
               rss: "https://tokenbel.info/rss/",
               faq: "https://tokenbel.info/faq/",
-              pricing: "https://tokenbel.info/pricing/",
-              statistics: "https://tokenbel.info/statistics/secondmarket/"
+              statistics: "https://dashboard.tokenbel.info/statistics/secondmarket/"
             }
           },
           null,
