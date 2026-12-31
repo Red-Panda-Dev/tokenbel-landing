@@ -9,9 +9,7 @@
 /** Routes that have a markdown twin in the build output. */
 const MARKDOWN_ROUTES = {
   "/": "/index.md",
-  "/pricing/": "/pricing/index.md",
   "/faq/": "/faq.md",
-  "/statistics/secondmarket/": "/statistics/secondmarket/index.md",
   "/contacts/": "/contacts/index.md",
   "/rss/": "/rss/index.md",
   "/login/": "/login/index.md",
@@ -75,9 +73,36 @@ const WELL_KNOWN_CONTENT_TYPE = {
 };
 
 
+/** Secondary-market statistics live on the dashboard only: one permanent hop. */
+const STATISTICS_HTML = "https://dashboard.tokenbel.info/statistics/secondmarket/";
+const STATISTICS_MARKDOWN = "https://dashboard.tokenbel.info/statistics/secondmarket.md";
+
+function movedStatistics(request, url) {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  const path = url.pathname.replace(/\/+$/, "");
+  let location;
+  if (path === "/statistics/secondmarket/index.md") location = STATISTICS_MARKDOWN;
+  else if (path === "/statistics/secondmarket" || path === "/statistics/secondmarket/index.html") {
+    location = prefersMarkdown(request.headers.get("Accept")) ? STATISTICS_MARKDOWN : STATISTICS_HTML;
+  } else return null;
+  return new Response(null, {
+    status: 301,
+    headers: {
+      Location: location,
+      Vary: "Accept",
+      // The target depends on Accept and the edge cache ignores Vary.
+      "Cache-Control": "no-store",
+      "CDN-Cache-Control": "no-store",
+    },
+  });
+}
+
 export async function onRequest(context) {
   const { request, next } = context;
   const url = new URL(request.url);
+
+  const moved = movedStatistics(request, url);
+  if (moved) return moved;
 
   const wellKnownPath = url.pathname.replace(/\/$/, "");
   const jsonPath = WELL_KNOWN_JSON[wellKnownPath];

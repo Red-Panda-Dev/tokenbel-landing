@@ -1,25 +1,15 @@
 ---
-title: Статистика вторичного рынка | TokenBel
-description: Статистика вторичного рынка токенов в Беларуси: операции по платформам, топ токенов и компаний, динамика по дням.
-url: https://tokenbel.info/statistics/secondmarket/
+title: Статистика вторичного рынка переехала | TokenBel
+description: Статистика предложений вторичного рынка токенов Беларуси теперь доступна на дашборде TokenBel.
+url: https://dashboard.tokenbel.info/statistics/secondmarket/
 language: ru-BY
 ---
 
-# Статистика вторичного рынка токенов Беларуси
+# Статистика вторичного рынка переехала на дашборд
 
-Интерактивные графики строятся по данным API TokenBel (https://hype.tokenbel.info/) и обновляются автоматически.
+Этот адрес больше не показывает графики. Статистика предложений за период находится на дашборде TokenBel.
 
-## Разделы статистики
-
-- Распределение по платформам и операциям (покупка / продажа).
-- Операции по платформам и типам.
-- Топ токенов по количеству предложений.
-- Топ компаний по количеству предложений.
-- Всего операций по дням.
-- Операции по платформам по дням.
-
-Источники данных: площадки Finstore, Bynex, Fainex, Whitebird.
-
-Актуальные значения графиков доступны в HTML-версии страницы https://tokenbel.info/statistics/secondmarket/ и через API https://hype.tokenbel.info/.
-
-Лицензия на данные: https://creativecommons.org/licenses/by/4.0/
+- Статистика предложений за период: https://dashboard.tokenbel.info/statistics/secondmarket/
+- Markdown-версия: https://dashboard.tokenbel.info/statistics/secondmarket.md
+- Текущие предложения: https://dashboard.tokenbel.info/secondhand/
+- Общая сводка рынка: https://dashboard.tokenbel.info/statistics/market/

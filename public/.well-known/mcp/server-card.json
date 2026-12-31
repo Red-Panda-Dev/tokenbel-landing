@@ -71,10 +71,10 @@
       "mimeType": "text/markdown"
     },
     {
-      "uri": "https://tokenbel.info/statistics/secondmarket/index.md",
+      "uri": "https://dashboard.tokenbel.info/statistics/secondmarket.md",
       "name": "secondary-market-statistics",
       "title": "Secondary market statistics",
-      "description": "Aggregated trading volumes by platform, top tokens and top issuers.",
+      "description": "Secondary-market offer statistics for a period, served by the TokenBel dashboard.",
       "mimeType": "text/markdown"
     },
     {
