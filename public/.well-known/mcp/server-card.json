@@ -16,7 +16,7 @@
     {
       "name": "search_securities",
       "title": "Search Belarusian securities",
-      "description": "Search Belarusian tokens, shares and bonds by ticker or issuer name via the TokenBel public Hype API.",
+      "description": "Search Belarusian tokens, shares and bonds by ticker or issuer name via the TokenBel public API.",
       "annotations": { "readOnlyHint": true, "idempotentHint": true, "openWorldHint": true },
       "inputSchema": {
         "type": "object",

@@ -23,6 +23,11 @@ dist-ssr
 *.sln
 *.sw?
 
-# Lovable plans
-.lovable/
-.lovable/plan/
+# Lovable plans: ignore loose files, keep tracked dirs visible to git add
+.lovable/*
+!.lovable/mcp/
+!.lovable/north-star/
+!.lovable/plan/
+
+# Global excludesfile ignores lib/ (Python); src/lib is application source here
+!src/lib/

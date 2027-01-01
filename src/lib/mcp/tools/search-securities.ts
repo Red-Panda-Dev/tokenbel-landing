@@ -1,13 +1,13 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 
-const API_BASE = "https://hype.tokenbel.info";
+const API_BASE = "https://tokenbel.dev";
 
 export default defineTool({
   name: "search_securities",
   title: "Search Belarusian securities",
   description:
-    "Search Belarusian tokens, shares and bonds by ticker or issuer name via the TokenBel public Hype API.",
+    "Search Belarusian tokens, shares and bonds by ticker or issuer name via the TokenBel public API.",
   inputSchema: {
     query: z.string().min(1).describe("Ticker fragment or issuer name to search for."),
     limit: z
@@ -26,7 +26,7 @@ export default defineTool({
       const text = await res.text();
       if (!res.ok) {
         return {
-          content: [{ type: "text", text: `Hype API error ${res.status}: ${text.slice(0, 500)}` }],
+          content: [{ type: "text", text: `API error ${res.status}: ${text.slice(0, 500)}` }],
           isError: true,
         };
       }

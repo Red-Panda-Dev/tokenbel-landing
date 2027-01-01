@@ -9,7 +9,7 @@
 - В разметке главной есть `Dataset`, три `NewsArticle`, `TechArticle`, `SearchAction`, `meta keywords`; `og:locale` на большинстве страниц записан как `ru-BY`.
 - Устаревший адрес `/emissions/` встречается в шапке (2), на главной (4), в FAQ (1), в `public/index.md`, `public/faq.md` и в папке `tokeni.bel` (5). В `public/index.md` ещё и старый адрес портфеля и «4 площадки» против «5 площадок» на странице.
 - Тарифы упоминаются в `404/index.html`, `public/404.md`, `public/index.md`, `public/llms.txt`, `public/sitemap.xml`, `public/pricing/index.md`, `functions/_middleware.js`, `src/lib/mcp/tools/get-site-info.ts`, `supabase/functions/mcp/index.ts`. Страница `/pricing/` на боевом сайте открывается без входа (200).
-- Страница `/statistics/secondmarket/` сама запрашивает данные с `hype.tokenbel.info` и имеет свой `Dataset`. Ссылки на неё: `404/index.html`, `public/404.md`, `public/index.md`, `public/llms.txt`, `public/sitemap.xml`, обе версии MCP-описания, `functions/_middleware.js`.
+- Страница `/statistics/secondmarket/` сама запрашивает данные с `tokenbel.dev` и имеет свой `Dataset`. Ссылки на неё: `404/index.html`, `public/404.md`, `public/index.md`, `public/llms.txt`, `public/sitemap.xml`, обе версии MCP-описания, `functions/_middleware.js`.
 - Сайт отдаётся через функцию `functions/_middleware.js` (Cloudflare Pages), значит серверный редирект можно задать в этом проекте.
 - Все адреса Wiki и Telegram-бота из задания отвечают 200. Адреса дашборда отвечают 403 на запрос из песочницы (кроме `statistics/secondmarket.md` — 200); похоже на защиту от ботов, это не доказательство недоступности — проверю в браузере на этапе приёмки.
 - Обрыв ответа в разметке FAQ пока не найден поиском — его поиск будет первым шагом работы над FAQ.

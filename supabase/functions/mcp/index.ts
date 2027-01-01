@@ -25,7 +25,7 @@ var get_site_info_default = defineTool({
             urls: {
               landing: "https://tokenbel.info",
               dashboard: "https://dashboard.tokenbel.info",
-              api: "https://hype.tokenbel.info",
+              api: "https://tokenbel.dev",
               wiki: "https://wiki.tokenbel.info",
               rss: "https://tokenbel.info/rss/",
               faq: "https://tokenbel.info/faq/",
@@ -43,11 +43,11 @@ var get_site_info_default = defineTool({
 // src/lib/mcp/tools/search-securities.ts
 import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@3.6.0";
 import { z } from "npm:zod@^4.6.7";
-var API_BASE = "https://hype.tokenbel.info";
+var API_BASE = "https://tokenbel.dev";
 var search_securities_default = defineTool2({
   name: "search_securities",
   title: "Search Belarusian securities",
-  description: "Search Belarusian tokens, shares and bonds by ticker or issuer name via the TokenBel public Hype API.",
+  description: "Search Belarusian tokens, shares and bonds by ticker or issuer name via the TokenBel public API.",
   inputSchema: {
     query: z.string().min(1).describe("Ticker fragment or issuer name to search for."),
     limit: z.number().int().min(1).max(50).describe("Maximum number of results to return (1-50).").default(10)
@@ -60,7 +60,7 @@ var search_securities_default = defineTool2({
       const text = await res.text();
       if (!res.ok) {
         return {
-          content: [{ type: "text", text: `Hype API error ${res.status}: ${text.slice(0, 500)}` }],
+          content: [{ type: "text", text: `API error ${res.status}: ${text.slice(0, 500)}` }],
           isError: true
         };
       }
