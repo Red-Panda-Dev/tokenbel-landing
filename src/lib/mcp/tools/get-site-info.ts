@@ -21,7 +21,7 @@ export default defineTool({
             urls: {
               landing: "https://tokenbel.info",
               dashboard: "https://dashboard.tokenbel.info",
-              api: "https://hype.tokenbel.info",
+              api: "https://tokenbel.dev",
               wiki: "https://wiki.tokenbel.info",
               rss: "https://tokenbel.info/rss/",
               faq: "https://tokenbel.info/faq/",

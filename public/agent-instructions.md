@@ -36,7 +36,7 @@ Preferred order for agents:
 2. **Markdown page representations** — request any page with
    `Accept: text/markdown`, or fetch `<path>/index.md` directly.
    Index of markdown versions: `https://tokenbel.info/llms.txt`.
-3. **Public read API** — base `https://hype.tokenbel.info`.
+3. **Public read API** — base `https://tokenbel.dev`.
    Machine-readable description: `https://tokenbel.info/openapi.json`.
 
 Human users sign in at `https://tokenbel.info/login/`; the dashboard is

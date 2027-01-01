@@ -41,7 +41,7 @@ Manifest: https://tokenbel.info/.well-known/mcp/server-card.json
 
 При коммерческом использовании или высокой нагрузке необходимо [связаться с администрацией](https://tokenbel.info/contacts/).
 
-Базовый адрес API: https://hype.tokenbel.info
+Базовый адрес API: https://tokenbel.dev
 
 Спецификация OpenAPI (Swagger, YAML): https://static.tokenbel.info/files/open-swagger.yml
 
